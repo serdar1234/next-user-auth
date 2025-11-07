@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 
 import { signup } from "@/actions/auth-actions";
+import Image from "next/image";
 
 type SignupState = {
   errors?: Record<string, string>;
@@ -19,7 +20,14 @@ export default function AuthForm() {
   return (
     <form id="auth-form" action={formAction}>
       <div>
-        <img src="/images/auth-icon.jpg" alt="A lock icon" />
+        <Image
+          src="/images/auth-icon.jpg"
+          alt="A lock icon"
+          width={200}
+          height={200}
+          priority
+          decoding="auto"
+        />
       </div>
       <p>
         <label htmlFor="email">Email</label>

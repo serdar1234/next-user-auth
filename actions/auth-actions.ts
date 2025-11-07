@@ -2,6 +2,7 @@
 
 import { hashUserPassword } from "@/lib/hash";
 import { createUser } from "@/lib/user";
+import { redirect } from "next/navigation";
 
 type Error = Record<string, string>;
 
@@ -24,6 +25,22 @@ export async function signup(prev: unknown, formData: FormData) {
   }
 
   const hashedPassword = hashUserPassword(password);
-  createUser(email, hashedPassword);
-  return { success: true };
+  try {
+    createUser(email, hashedPassword);
+  } catch (error) {
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "code" in error &&
+      error.code === "SQLITE_CONSTRAINT_UNIQUE"
+    ) {
+      return {
+        errors: {
+          email: "An account with this email already exists",
+        },
+      };
+    }
+    throw error;
+  }
+  redirect("/training");
 }
