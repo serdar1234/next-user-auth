@@ -3,6 +3,7 @@
 import { hashUserPassword } from "@/lib/hash";
 import { createUser } from "@/lib/user";
 import { redirect } from "next/navigation";
+import { signIn, signOut } from "@/lib/auth";
 
 type Error = Record<string, string>;
 
@@ -43,4 +44,12 @@ export async function signup(prev: unknown, formData: FormData) {
     throw error;
   }
   redirect("/training");
+}
+
+export async function login() {
+  await signIn("github", { redirectTo: "/training" });
+}
+
+export async function logout() {
+  await signOut({ redirectTo: "/" });
 }
